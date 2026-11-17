@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #20251f;
+  background: #f4f5f0;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 78% 18%, rgba(218, 228, 205, .56), transparent 38%),
+    #f4f5f0;
+}
+
+.welcome {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(2rem, 9vw, 9rem);
+}
+
+.welcome::after {
+  position: absolute;
+  top: 50%;
+  right: clamp(-13rem, 4vw, 4rem);
+  width: min(48vw, 37rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(67, 86, 59, .16);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.5rem rgba(67, 86, 59, .025), 0 0 0 5rem rgba(67, 86, 59, .02);
+  content: '';
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.welcome__mark {
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin-bottom: 4rem;
+  border: 1px solid #b4c2a8;
+  border-radius: 50%;
+}
+
+.welcome__mark span { width: 3px; height: 12px; border-radius: 3px; background: #546c49; }
+.welcome__mark span:first-child { height: 18px; }
+.welcome__eyebrow, .welcome__footer { font: 500 .68rem 'DM Mono', monospace; letter-spacing: .16em; }
+.welcome__eyebrow { margin: 0 0 1.25rem; color: #64745d; }
+h1 { max-width: 8ch; margin: 0; font-size: clamp(4rem, 10vw, 9rem); font-weight: 500; letter-spacing: -.075em; line-height: .94; }
+h1 em { color: #718666; font-family: 'Playfair Display', serif; font-weight: 500; letter-spacing: -.06em; }
+.welcome__copy { max-width: 22rem; margin: 2rem 0 0; color: #72786d; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.7; }
+.welcome__footer { position: absolute; right: clamp(2rem, 9vw, 9rem); bottom: 2.5rem; left: clamp(2rem, 9vw, 9rem); display: flex; justify-content: space-between; color: #8c9286; font-size: .6rem; }
+.welcome__index { color: #596a51; }
+
+@media (max-width: 640px) {
+  .welcome { justify-content: flex-start; padding-top: 4rem; padding-bottom: 7rem; }
+  .welcome__mark { margin-bottom: 5rem; }
+  .welcome::after { top: 65%; right: -48%; width: 90vw; }
+  .welcome__footer { bottom: 1.5rem; }
+}
